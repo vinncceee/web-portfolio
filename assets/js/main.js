@@ -791,13 +791,28 @@
 				});
 
 				// Tech stack expand toggle functionality
-				$('.tech-stack-expand-toggle').on('click', function(e) {
+				var toggleHandled = false;
+				$('.tech-stack-expand-toggle').on('click touchend', function(e) {
+					// Prevent double-trigger on mobile (both touchend and click fire)
+					if (toggleHandled) {
+						toggleHandled = false;
+						return;
+					}
+					
 					e.preventDefault();
 					e.stopPropagation();
+					e.stopImmediatePropagation();
+					
 					var $techStack = $(this).closest('.tech-stack');
 					var $categories = $(this).closest('.tech-stack-categories');
 					$categories.toggleClass('expanded');
 					$techStack.toggleClass('expanded');
+					
+					// Mark as handled and reset after a short delay
+					toggleHandled = true;
+					setTimeout(function() {
+						toggleHandled = false;
+					}, 300);
 				});
 
 
